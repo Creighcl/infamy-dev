@@ -1,17 +1,45 @@
-# [Infamy.dev](https://www.infamy.dev) Website
-Allows developers to create a scoreboard and send high scores to it via HTTP web requests. Developers can then link to [scoreboard on Infamy](https://infamy.dev/highscore/web?id=example) or download the scoreboard via [xml](https://infamy.dev/highscore/xml?id=example) or [json](https://infamy.dev/highscore/json?id=example) and display within their own projects.
+# [Infamy.dev](https://www.infamy.dev)
 
+Allows developers to create a scoreboard and send high scores to it via HTTP requests. Developers can link directly to a [hosted scoreboard on Infamy](https://infamy.dev/highscore/web?id=example) or fetch the leaderboard as [XML](https://infamy.dev/highscore/xml?id=example) or [JSON](https://infamy.dev/highscore/json?id=example) to display in their own projects.
 
 No attribution required.
 
 ## Examples
-Used this (successfully) in a game for Ludum Dare game jam: [Bjorn to Dance](https://infamy.dev/highscore/web?id=bjorn-to-dance)
+Used in a Ludum Dare game jam entry: [Bjorn to Dance](https://infamy.dev/highscore/web?id=bjorn-to-dance)
 
 ## Stack
-- Data Storage: Firebase Realtime Database
-- HTTP Endpoints: Firebase Serverless Functions
-- Hosting: Firebase Hosting
-- Front End: ReactJS (CRA)
+- **Data Storage**: Firebase Realtime Database (locked down to Admin SDK)
+- **HTTP Endpoints**: Cloud Functions for Firebase (2nd gen, Node.js 24, TypeScript)
+- **Hosting**: Firebase Hosting
+- **Front End**: Vite + React 19 + TypeScript
+
+## Local Development
+
+Requires **Node.js 24** (`nvm use`) and **Java 21+** (for the Firebase Realtime Database emulator).
+
+```bash
+# Install dependencies
+npm install
+npm --prefix functions install
+
+# Run lint, tests, and builds
+npm run lint && npm test && npm run build
+npm --prefix functions run lint && npm --prefix functions test && npm --prefix functions run build
+
+# Start Firebase Emulators (Hosting + Functions + Realtime Database)
+npm run emulators
+
+# Or run Vite with HMR (proxies /highscore/* to the local Functions emulator)
+npm run dev
+```
+
+## Deploying
+
+```bash
+npx firebase deploy
+```
+
+> Note: Cloud Functions 2nd gen requires the Firebase Blaze plan.
 
 ## Future Improvements
-Collecting thoughts on what may come next in [Project Roadmap](FUTURE.md)
+Roadmap ideas live in [FUTURE.md](FUTURE.md).

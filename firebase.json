@@ -2,13 +2,30 @@
   "database": {
     "rules": "database.rules.json"
   },
-  "functions": {
-    "predeploy": [
-      "yarn build"
-    ]
-  },
+  "functions": [
+    {
+      "source": "functions",
+      "codebase": "default",
+      "runtime": "nodejs24",
+      "ignore": [
+        "node_modules",
+        ".git",
+        "firebase-debug.log",
+        "firebase-debug.*.log",
+        "*.local",
+        "src/**/*.test.ts"
+      ],
+      "predeploy": [
+        "npm --prefix \"$RESOURCE_DIR\" run lint",
+        "npm --prefix \"$RESOURCE_DIR\" run build"
+      ]
+    }
+  ],
   "hosting": {
-    "public": "build",
+    "public": "dist",
+    "predeploy": [
+      "npm run build"
+    ],
     "ignore": [
       "firebase.json",
       "**/.*",
@@ -17,23 +34,38 @@
     "rewrites": [
       {
         "source": "/highscore/add**",
-        "function": "addHighScore"
+        "function": {
+          "functionId": "addHighScore",
+          "region": "us-central1"
+        }
       },
       {
         "source": "/highscore/remove**",
-        "function": "removeHighScore"
+        "function": {
+          "functionId": "removeHighScore",
+          "region": "us-central1"
+        }
       },
       {
         "source": "/highscore/reset**",
-        "function": "resetHighScore"
+        "function": {
+          "functionId": "resetHighScore",
+          "region": "us-central1"
+        }
       },
       {
         "source": "/highscore/xml**",
-        "function": "exportXml"
+        "function": {
+          "functionId": "exportXml",
+          "region": "us-central1"
+        }
       },
       {
         "source": "/highscore/json**",
-        "function": "exportJson"
+        "function": {
+          "functionId": "exportJson",
+          "region": "us-central1"
+        }
       },
       {
         "source": "**",
@@ -48,8 +80,13 @@
     "database": {
       "port": 9000
     },
+    "hosting": {
+      "port": 5050
+    },
     "ui": {
-      "enabled": true
-    }
+      "enabled": true,
+      "port": 4000
+    },
+    "singleProjectMode": true
   }
 }
