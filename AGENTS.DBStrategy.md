@@ -26,7 +26,13 @@ Firebase Realtime Database
 - Neither the web frontend (`src/pages/LeaderboardViewPage.tsx`) nor game clients connect to Firebase Realtime Database directly. All reads and writes go through Cloud Functions using `firebase-admin`, which runs with server credentials and bypasses RTDB client security rules.
 - **What it prevents:** Previously, `.read: true` at the database root allowed anyone to query `/boards.json` directly and enumerate every board key (including unguessable UUID keys) in the database. Keeping root `.read` and `.write` set to `false` eliminates database-level enumeration and unauthorized direct client writes.
 
-## 4. Security Boundaries & Review Guardrails
+## 4. Runtime Identity & GCP Posture
+- **Least-privilege Functions v2 runtime SA**: All 7 Cloud Functions run as `infamy-fn-v2-runtime@` (`infamy-fn-v2-runtime@infamy-dev.iam.gserviceaccount.com`), configured via `setGlobalOptions` in `functions/src/index.ts`.
+  - Granted only `roles/firebasedatabase.admin` (RTDB Admin SDK access) and `roles/eventarc.eventReceiver` (for `pruneScoreboardOnCreate`).
+  - Do **not** remove `serviceAccount` from `setGlobalOptions` or fall back to the default Compute Engine service account.
+- **Minimal GCP footprint**: Keep unused APIs disabled and avoid re-introducing legacy 1st Gen buckets (`gcf-sources-*`, GCR `us.artifacts.*`).
+
+## 5. Security Boundaries & Review Guardrails
 - **Do not re-open root `.read: true` or `.write: true`** in `database.rules.json`.
 - **If adding direct client-side RTDB features later** (e.g., live real-time listeners on `/highscore/web` or Firebase Auth board ownership from `FUTURE.md`):
   - Keep root `.read: false` and `.write: false`.

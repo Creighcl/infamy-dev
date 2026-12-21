@@ -17,7 +17,10 @@ import {
 } from './scoring.js';
 
 initializeApp();
-setGlobalOptions({ region: 'us-central1' });
+setGlobalOptions({
+  region: 'us-central1',
+  serviceAccount: 'infamy-fn-v2-runtime@',
+});
 
 const UUID_LENGTH = 36;
 

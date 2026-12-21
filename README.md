@@ -9,7 +9,7 @@ Used in a Ludum Dare game jam entry: [Bjorn to Dance](https://infamy.dev/highsco
 
 ## Stack
 - **Data Storage**: Firebase Realtime Database (locked down to Admin SDK)
-- **HTTP Endpoints**: Cloud Functions for Firebase (2nd gen, Node.js 24, TypeScript)
+- **HTTP Endpoints**: Cloud Functions for Firebase (2nd gen, Node.js 24, TypeScript, running as least-privilege SA `infamy-fn-v2-runtime@`)
 - **Hosting**: Firebase Hosting
 - **Front End**: Vite + React 19 + TypeScript
 
