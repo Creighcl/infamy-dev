@@ -36,7 +36,7 @@ npm run dev
 ## Deploying
 
 ```bash
-npx firebase deploy
+npx -y firebase-tools@latest deploy
 ```
 
 > Note: Cloud Functions 2nd gen requires the Firebase Blaze plan.

@@ -10,7 +10,7 @@
     "lint": "eslint .",
     "test": "vitest run",
     "test:all": "npm test && npm --prefix functions test",
-    "emulators": "npm run build && npm --prefix functions run build && firebase emulators:start"
+    "emulators": "npm run build && npm --prefix functions run build && npx -y firebase-tools@latest emulators:start"
   },
   "dependencies": {
     "react": "^19.0.0",
@@ -28,12 +28,11 @@
     "eslint": "^9.17.0",
     "eslint-plugin-react-hooks": "^5.1.0",
     "eslint-plugin-react-refresh": "^0.4.18",
-    "firebase-tools": "^16.0.1",
     "globals": "^15.14.0",
     "jsdom": "^26.0.0",
     "typescript": "^5.7.0",
     "typescript-eslint": "^8.19.0",
     "vite": "^6.1.0",
-    "vitest": "^3.0.0"
+    "vitest": "^5.1.2"
   }
 }
